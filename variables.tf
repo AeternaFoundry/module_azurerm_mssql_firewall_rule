@@ -14,6 +14,22 @@ EOT
     server_id        = string
     start_ip_address = string
   }))
-  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  validation {
+    condition = alltrue([
+      for k, v in var.mssql_firewall_rules : (
+        (length(v.start_ip_address) > 0)
+      )
+    ])
+    error_message = "all of: must not be empty (1 further check(s) enforced by the provider, not mirrored here)"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.mssql_firewall_rules : (
+        (length(v.end_ip_address) > 0)
+      )
+    ])
+    error_message = "all of: must not be empty (1 further check(s) enforced by the provider, not mirrored here)"
+  }
+  # Note: 1 additional provider-side validator is enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
