@@ -6,6 +6,12 @@ Required:
     - name
     - server_id
     - start_ip_address
+Optional:
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -13,6 +19,12 @@ EOT
     name             = string
     server_id        = string
     start_ip_address = string
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
